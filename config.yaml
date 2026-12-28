@@ -1,0 +1,84 @@
+# ==============================================================================
+# EXPERIMENTAL PROTOCOL CONFIGURATION (WBS-01 — FROZEN BY TEAM LEADER TIỆP)
+# Course: Data Mining and Machine Learning II (USTH — Dr. Nhat-Quang Doan)
+# Project #4: Hybrid Collaborative Filtering via Dimensionality Reduction,
+#             Clustering, and Bi-Clustering for Sparse E-Commerce Recommendation
+# ==============================================================================
+
+project:
+  name: "Amazon-Hybrid-Recommender-ML2"
+  course: "Data Mining and Machine Learning II (USTH)"
+  instructor: "Dr. Nhat-Quang Doan"
+  random_state: 42
+  rating_scale: [1.0, 5.0]
+  positive_rating_threshold: 4.0  # Binary relevance label for Hybrid Classification: >= 4.0 -> 1 (Relevant), < 4.0 -> 0
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  embeddings_dir: "data/embeddings"
+  figures_dir: "results/figures"
+  metrics_dir: "results/metrics"
+
+  # Standardized Intermediate Artifacts (Handoff Contract across 5 Members)
+  movielens_raw: "data/raw/ml-100k"
+  amazon_reviews_raw: "data/raw/Cell_Phones_and_Accessories_5.json.gz"
+  amazon_meta_raw: "data/raw/meta_Cell_Phones_and_Accessories.json.gz"
+
+  kcore_5_file: "data/processed/amazon_5core.parquet"
+  kcore_10_file: "data/processed/amazon_10core.parquet"    # Primary benchmark dataset for all models
+  kcore_15_file: "data/processed/amazon_15core.parquet"
+
+  train_ratings_file: "data/processed/train_ratings.parquet"
+  test_ratings_file: "data/processed/test_ratings.parquet"
+  cold_start_test_file: "data/processed/cold_start_test.parquet"
+  side_features_file: "data/processed/side_features_scaled.npz"
+
+  svd_embeddings_file: "data/embeddings/user_item_embeddings.npz"
+  cluster_assignments_file: "data/embeddings/cluster_assignments.npz"
+  bicluster_features_file: "data/embeddings/bicluster_features.npz"
+
+protocol:
+  train_ratio: 0.80
+  test_ratio: 0.20
+  cv_folds: 5
+  cold_start_max_interactions: 3  # Users/items with <= 3 training ratings belong to Cold-Start evaluation subset
+
+kcore:
+  levels: [5, 10, 15]
+  primary_level: 10
+  tfidf_max_features: 300
+
+memory_cf:
+  neighbors_k: [10, 20, 40, 60]
+  similarities: ["cosine", "pearson"]
+
+dimensionality_reduction:
+  svd_components_grid: [16, 32, 64, 128, 256]
+  target_explained_variance_range: [0.80, 0.90]  # Slide 29 (PCA/SVD Lecture)
+
+clustering:
+  kmeans_k_grid: [5, 8, 10, 15, 20]
+  kmeans_n_init_random: 10
+  dbscan_min_samples_grid: [5, 10, 15]
+  som_grids:
+    - [10, 10]
+    - [15, 15]
+  som_sigma: 1.5
+  som_learning_rate: 0.5
+  som_iterations: 5000
+  ahc_subsample_size: 1500  # Subsample to demonstrate O(n^2) memory/time bottleneck (Slide 22)
+
+biclustering:
+  user_clusters_grid: [5, 10, 15, 20]
+  item_clusters_grid: [5, 10, 15, 20]
+  max_iter: 30
+
+hybrid_classification:
+  variance_threshold: 0.01
+  lasso_c_grid: [0.01, 0.1, 1.0]
+  knn_k_grid: [5, 11, 21, 31]
+  svm_kernels: ["linear", "poly", "rbf"]
+  svm_c_grid: [0.1, 1.0, 10.0]
+  svm_gamma_grid: ["scale", 0.01, 0.1]
+  random_forest_n_estimators: 100  # Exact requirement from Lab Classification II (K = 100 bootstrap trees)
