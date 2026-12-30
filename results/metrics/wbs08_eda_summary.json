@@ -1,0 +1,263 @@
+{
+  "rating_moments": {
+    "movielens_100k": {
+      "count": 100000,
+      "mean": 3.52986,
+      "pop_variance": 1.2671283804,
+      "sample_variance": 1.2671410518105182,
+      "pop_std": 1.1256679707622492,
+      "sample_std": 1.125673599144316,
+      "min": 1.0,
+      "q25": 3.0,
+      "median": 4.0,
+      "q75": 4.0,
+      "iqr": 1.0,
+      "max": 5.0,
+      "skewness": -0.5101362970258922
+    },
+    "amazon_5core": {
+      "count": 194439,
+      "mean": 4.129912208970422,
+      "pop_variance": 1.494496564996771,
+      "sample_variance": 1.4945042512338491,
+      "pop_std": 1.2224960388470676,
+      "sample_std": 1.2224991825084583,
+      "min": 1.0,
+      "q25": 4.0,
+      "median": 5.0,
+      "q75": 5.0,
+      "iqr": 1.0,
+      "max": 5.0,
+      "skewness": -1.3328876706783703
+    },
+    "amazon_10core": {
+      "count": 91513,
+      "mean": 4.172019275949865,
+      "pop_variance": 1.3909507125544702,
+      "sample_variance": 1.3909659122082048,
+      "pop_std": 1.1793857352683517,
+      "sample_std": 1.1793921791364417,
+      "min": 1.0,
+      "q25": 4.0,
+      "median": 5.0,
+      "q75": 5.0,
+      "iqr": 1.0,
+      "max": 5.0,
+      "skewness": -1.3985286834038926
+    },
+    "amazon_15core": {
+      "count": 25006,
+      "mean": 4.272094697272655,
+      "pop_variance": 1.1029619963111597,
+      "sample_variance": 1.1030061059690806,
+      "pop_std": 1.050219975200986,
+      "sample_std": 1.0502409751904944,
+      "min": 1.0,
+      "q25": 4.0,
+      "median": 5.0,
+      "q75": 5.0,
+      "iqr": 1.0,
+      "max": 5.0,
+      "skewness": -1.5457348750479154
+    }
+  },
+  "amazon_10core_positive_class_pct": 77.87,
+  "amazon_10core_price_usd_stats": {
+    "count": 3109,
+    "mean": 21.898269533297427,
+    "pop_variance": 2093.5461381693067,
+    "sample_variance": 2094.219737312862,
+    "pop_std": 45.755285357751916,
+    "sample_std": 45.762645654647876,
+    "min": 0.009999999776482582,
+    "q25": 3.950000047683716,
+    "median": 9.949999809265137,
+    "q75": 21.5,
+    "iqr": 17.549999952316284,
+    "max": 664.9500122070312,
+    "skewness": 6.626525216024439
+  },
+  "amazon_10core_long_tail": {
+    "users": {
+      "n_entities": 13227,
+      "mean_degree": 6.918651243668254,
+      "median_degree": 6.0,
+      "max_degree": 105.0,
+      "min_degree": 5.0,
+      "mean_to_median_ratio": 1.1531085406113757,
+      "top_10pct_interaction_share": 0.2229082206899566,
+      "top_20pct_interaction_share": 0.3474151213488794,
+      "gini_concentration": 0.201398387671055
+    },
+    "items": {
+      "n_entities": 3147,
+      "mean_degree": 29.079440737210042,
+      "median_degree": 18.0,
+      "max_degree": 531.0,
+      "min_degree": 10.0,
+      "mean_to_median_ratio": 1.615524485400558,
+      "top_10pct_interaction_share": 0.3744495317605149,
+      "top_20pct_interaction_share": 0.5254116901423841,
+      "gini_concentration": 0.4410014783392273
+    }
+  },
+  "item_feature_names": [
+    "log10_reviews",
+    "mean_rating",
+    "rating_std",
+    "positive_rate",
+    "log10_price",
+    "text_words"
+  ],
+  "item_feature_variances_diag_C": {
+    "log10_reviews": 0.08772,
+    "mean_rating": 0.21748,
+    "rating_std": 0.1324,
+    "positive_rate": 0.02443,
+    "log10_price": 0.21941,
+    "text_words": 127.11248
+  },
+  "sample_covariance_matrix": [
+    [
+      0.08772,
+      0.00929,
+      -0.00307,
+      0.00289,
+      0.00789,
+      -0.17499
+    ],
+    [
+      0.00929,
+      0.21748,
+      -0.13027,
+      0.06903,
+      0.02265,
+      -0.77137
+    ],
+    [
+      -0.00307,
+      -0.13027,
+      0.1324,
+      -0.04085,
+      -0.0336,
+      0.69344
+    ],
+    [
+      0.00289,
+      0.06903,
+      -0.04085,
+      0.02443,
+      0.01008,
+      -0.28485
+    ],
+    [
+      0.00789,
+      0.02265,
+      -0.0336,
+      0.01008,
+      0.21941,
+      -1.59235
+    ],
+    [
+      -0.17499,
+      -0.77137,
+      0.69344,
+      -0.28485,
+      -1.59235,
+      127.11248
+    ]
+  ],
+  "pearson_correlation_matrix": [
+    [
+      1.0,
+      0.0672,
+      -0.0285,
+      0.0624,
+      0.0568,
+      -0.0524
+    ],
+    [
+      0.0672,
+      1.0,
+      -0.7677,
+      0.947,
+      0.1037,
+      -0.1467
+    ],
+    [
+      -0.0285,
+      -0.7677,
+      1.0,
+      -0.7182,
+      -0.1971,
+      0.169
+    ],
+    [
+      0.0624,
+      0.947,
+      -0.7182,
+      1.0,
+      0.1376,
+      -0.1616
+    ],
+    [
+      0.0568,
+      0.1037,
+      -0.1971,
+      0.1376,
+      1.0,
+      -0.3015
+    ],
+    [
+      -0.0524,
+      -0.1467,
+      0.169,
+      -0.1616,
+      -0.3015,
+      1.0
+    ]
+  ],
+  "top_correlated_feature_pairs": [
+    {
+      "feature_a": "mean_rating",
+      "feature_b": "positive_rate",
+      "covariance": 0.06903,
+      "pearson_r": 0.947
+    },
+    {
+      "feature_a": "mean_rating",
+      "feature_b": "rating_std",
+      "covariance": -0.13027,
+      "pearson_r": -0.7677
+    },
+    {
+      "feature_a": "rating_std",
+      "feature_b": "positive_rate",
+      "covariance": -0.04085,
+      "pearson_r": -0.7182
+    },
+    {
+      "feature_a": "log10_price",
+      "feature_b": "text_words",
+      "covariance": -1.59235,
+      "pearson_r": -0.3015
+    },
+    {
+      "feature_a": "rating_std",
+      "feature_b": "log10_price",
+      "covariance": -0.0336,
+      "pearson_r": -0.1971
+    },
+    {
+      "feature_a": "rating_std",
+      "feature_b": "text_words",
+      "covariance": 0.69344,
+      "pearson_r": 0.169
+    }
+  ],
+  "figures_generated": [
+    "C:\\Users\\c\\Desktop\\tập trung học tập để ra trường năm cuối\\Recommender-Systems\\results\\figures\\wbs08_rating_distribution_comparison.png",
+    "C:\\Users\\c\\Desktop\\tập trung học tập để ra trường năm cuối\\Recommender-Systems\\results\\figures\\wbs08_long_tail_powerlaw.png",
+    "C:\\Users\\c\\Desktop\\tập trung học tập để ra trường năm cuối\\Recommender-Systems\\results\\figures\\wbs08_covariance_correlation_heatmap.png"
+  ]
+}
