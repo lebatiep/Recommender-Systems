@@ -1,0 +1,99 @@
+{
+  "output_npz": "C:\\Users\\c\\Desktop\\tập trung học tập để ra trường năm cuối\\Recommender-Systems\\data\\processed\\side_features_scaled.npz",
+  "figure_png": "C:\\Users\\c\\Desktop\\tập trung học tập để ra trường năm cuối\\Recommender-Systems\\results\\figures\\wbs09_feature_scaling_comparison.png",
+  "runtime_sec": 0.746,
+  "matrix_shape": [
+    3147,
+    350
+  ],
+  "minmax_global_min": 0.0,
+  "minmax_global_max": 1.0,
+  "zscore_max_abs_mean": 0.0,
+  "zscore_nonconst_min_std": 1.0,
+  "zscore_nonconst_max_std": 1.0,
+  "n_items": 3147,
+  "total_dimensions_d": 350,
+  "n_numeric_features": 4,
+  "n_category_onehot": 30,
+  "n_brand_onehot": 16,
+  "n_tfidf_features": 300,
+  "price_median_imputed_usd": 9.95,
+  "missing_prices_imputed_count": 38,
+  "top_tfidf_terms": [
+    {
+      "term": "case",
+      "mean_tfidf": 0.17029,
+      "idf": 1.6843
+    },
+    {
+      "term": "iphone",
+      "mean_tfidf": 0.08318,
+      "idf": 1.6931
+    },
+    {
+      "term": "phone",
+      "mean_tfidf": 0.07948,
+      "idf": 1.3065
+    },
+    {
+      "term": "screen",
+      "mean_tfidf": 0.0679,
+      "idf": 2.3343
+    },
+    {
+      "term": "battery",
+      "mean_tfidf": 0.05769,
+      "idf": 2.628
+    },
+    {
+      "term": "charger",
+      "mean_tfidf": 0.05699,
+      "idf": 2.4767
+    },
+    {
+      "term": "galaxy",
+      "mean_tfidf": 0.05508,
+      "idf": 1.943
+    },
+    {
+      "term": "samsung",
+      "mean_tfidf": 0.05145,
+      "idf": 1.9196
+    },
+    {
+      "term": "love",
+      "mean_tfidf": 0.04764,
+      "idf": 1.8261
+    },
+    {
+      "term": "usb",
+      "mean_tfidf": 0.0411,
+      "idf": 2.6411
+    },
+    {
+      "term": "cases",
+      "mean_tfidf": 0.04037,
+      "idf": 1.8025
+    },
+    {
+      "term": "protector",
+      "mean_tfidf": 0.03699,
+      "idf": 2.7428
+    },
+    {
+      "term": "nice",
+      "mean_tfidf": 0.03609,
+      "idf": 1.9244
+    },
+    {
+      "term": "cover",
+      "mean_tfidf": 0.03573,
+      "idf": 2.3069
+    },
+    {
+      "term": "bluetooth",
+      "mean_tfidf": 0.03491,
+      "idf": 3.3051
+    }
+  ]
+}
