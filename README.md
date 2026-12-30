@@ -29,7 +29,7 @@ Recommender-Systems/
 ├── requirements.txt            # Reproducible Python dependencies
 ├── data/
 │   ├── raw/                    # Raw Amazon Cell Phones & Accessories JSON.gz + MovieLens 100K (git-ignored)
-│   ├── processed/              # Cleaned K-core parquets, frozen train/test/cold-start splits, scaled side features
+│   ├── processed/              # Cleaned K-core .npz datasets, frozen train/test/cold-start splits, scaled side features
 │   └── embeddings/             # SVD embeddings (.npz), 1-way cluster labels, 2-way bicluster features
 ├── src/
 │   ├── config_loader.py        # Loads config.yaml & locks global seeds (Python, Hash, NumPy)
@@ -70,9 +70,9 @@ To guarantee **100% fair comparison** across all models in the final report, eve
 
 1. **Global Seed & Config:** Always load parameters via `cfg = load_config()` from `src.config_loader` (automatically locks `random_state = 42`). Never hardcode file paths or random seeds.
 2. **Identical Train / Test / Cold-Start Splits:** Never re-split the dataset inside individual model scripts. Always read the frozen files generated in `WBS-10`:
-   - `data/processed/train_ratings.parquet` (**80% training interactions**)
-   - `data/processed/test_ratings.parquet` (**20% standard test interactions**)
-   - `data/processed/cold_start_test.parquet` (**Cold-Start subset: interactions involving users/items with $\le 3$ training ratings**)
+   - `data/processed/train_ratings.npz` (**80% training interactions**)
+   - `data/processed/test_ratings.npz` (**20% standard test interactions**)
+   - `data/processed/cold_start_test.npz` (**Cold-Start subset: interactions involving users/items with $\le 3$ training ratings**)
 3. **Unified Metrics & Wall-Clock Runtime Logging:** Always measure training and inference time with `RuntimeTimer` and evaluate via `src.protocol`:
    - Rating prediction: `evaluate_rating_predictions(y_true, y_pred)` $\rightarrow$ `RMSE`, `MAE`.
    - Clustering quality: `evaluate_clustering(X, cluster_labels, true_labels)` $\rightarrow$ `Quantization Error`, `Davies-Bouldin`, `Dunn Index`, `NMI`, `Rand Index`, `Jaccard Index`.

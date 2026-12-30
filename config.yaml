@@ -25,13 +25,13 @@ paths:
   amazon_reviews_raw: "data/raw/Cell_Phones_and_Accessories_5.json.gz"
   amazon_meta_raw: "data/raw/meta_Cell_Phones_and_Accessories.json.gz"
 
-  kcore_5_file: "data/processed/amazon_5core.parquet"
-  kcore_10_file: "data/processed/amazon_10core.parquet"    # Primary benchmark dataset for all models
-  kcore_15_file: "data/processed/amazon_15core.parquet"
+  kcore_5_file: "data/processed/amazon_5core.npz"
+  kcore_10_file: "data/processed/amazon_10core.npz"        # Primary benchmark dataset for all models
+  kcore_15_file: "data/processed/amazon_15core.npz"
 
-  train_ratings_file: "data/processed/train_ratings.parquet"
-  test_ratings_file: "data/processed/test_ratings.parquet"
-  cold_start_test_file: "data/processed/cold_start_test.parquet"
+  train_ratings_file: "data/processed/train_ratings.npz"
+  test_ratings_file: "data/processed/test_ratings.npz"
+  cold_start_test_file: "data/processed/cold_start_test.npz"
   side_features_file: "data/processed/side_features_scaled.npz"
 
   svd_embeddings_file: "data/embeddings/user_item_embeddings.npz"
@@ -47,6 +47,7 @@ protocol:
 kcore:
   levels: [5, 10, 15]
   primary_level: 10
+  min_user_floor: 5  # Bipartite (K_user >= 5, K_item >= K) avoids (15,15) percolation collapse & preserves Cold-Start tail
   tfidf_max_features: 300
 
 memory_cf:

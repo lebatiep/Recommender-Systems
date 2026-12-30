@@ -1,0 +1,5 @@
+dataset_version,k_user,k_item,n_pruning_iters,n_users,n_items,n_ratings,sparsity_pct,rating_mean,rating_std,side_feature_info,runtime_sec,owner
+MovieLens 100K (Benchmark phụ),20,1,1,943,1682,100000,93.6953,3.5299,1.1257,19 (Binary Genres),0.122,Trung Dũng
+Amazon Cell Phones & Accessories (5-Core),5,5,1,27879,10429,194439,99.9331,4.1299,1.2225,36 Subcats + Price + 300 TF-IDF (WBS-09),2.91,Trung Dũng
+Amazon Cell Phones & Accessories (10-Core - Tập chuẩn),5,10,23,13227,3147,91513,99.7802,4.172,1.1794,30 Subcats + Price + 300 TF-IDF (WBS-09),3.314,Trung Dũng
+Amazon Cell Phones & Accessories (15-Core - Tập đặc),5,15,97,3414,754,25006,99.0286,4.2721,1.0502,21 Subcats + Price + 300 TF-IDF (WBS-09),2.629,Trung Dũng
